@@ -1,0 +1,28 @@
+[project]
+name = "geostudio-gis"
+version = "0.1.1"
+description = "A modular desktop GIS application for macOS"
+requires-python = ">=3.10"
+dependencies = [
+  "PySide6>=6.7",
+  "geopandas>=1.0",
+  "matplotlib>=3.8",
+  "shapely>=2.0",
+  "pyogrio>=0.9",
+  "pandas>=2.2",
+  "pyproj>=3.6"
+]
+
+[project.optional-dependencies]
+raster = ["rasterio>=1.3"]
+dev = ["pytest>=8", "ruff>=0.6", "pyinstaller>=6.10"]
+
+[project.scripts]
+geostudio = "geostudio.app:main"
+
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["geostudio*"]
